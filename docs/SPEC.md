@@ -8,6 +8,10 @@
 5. She sees the total, the sum behind it, and the matching orders lit up.
 
 ## Screens (see `docs/design/`)
+Built as plain pages served by the FastAPI app, not a separate React app. Same colours, type
+and rules below; the Home page holds the Listening and Check-the-order states inline, since
+voice is one continuous back-and-forth.
+
 | # | Screen | Notes |
 |---|---|---|
 | 1 | Home | Big mic. Today's deliveries and pickups on top |

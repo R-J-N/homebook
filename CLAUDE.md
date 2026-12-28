@@ -15,9 +15,10 @@ The first user is a home cook who is not confident with tech. She speaks Malayal
 The app must work for other Indian languages too, so never hard-code Malayalam.
 
 ## Stack
-- `web/`: React, TypeScript, Vite. Installable web app (PWA).
-- `api/`: Python, FastAPI, psycopg with plain SQL. No ORM.
-- Postgres (hosted). SQL files in `api/migrations/`.
+- `api/`: Python, FastAPI. One app, serving both the JSON API and the pages.
+  Pages are plain server-rendered HTML with small inline scripts -- no React, no build step.
+- `api/migrations/`: SQL files, run in order. psycopg with plain SQL. No ORM.
+- Postgres (hosted).
 - Sarvam for speech to text, understanding, and speech.
 
 ## Rules that must never be broken
