@@ -63,12 +63,13 @@ def run():
             said_text = f"{said_parts} for {customer_name}, {method} on {due_date.day}"
             order_row = conn.execute(
                 """
-                INSERT INTO orders (customer_id, due_date, method, said_text, paid_at)
-                VALUES (%s, %s, %s, %s, %s) RETURNING id
+                INSERT INTO orders (customer_id, due_date, due_time, method, said_text, paid_at)
+                VALUES (%s, %s, %s, %s, %s, %s) RETURNING id
                 """,
                 (
                     customer_ids[customer_name],
                     due_date,
+                    "08:00",
                     method,
                     said_text,
                     due_date if paid else None,

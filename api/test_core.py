@@ -214,6 +214,7 @@ class AskQuestionTypes(unittest.TestCase):
         )
         self.assertEqual(answer["total"], 750)
         self.assertEqual(answer["order_ids"], [self.order1])
+        self.assertEqual(sum(p["amount"] for p in answer["parts"]), answer["total"])
 
     def test_product_total_includes_quantity_and_matches_amount(self):
         answer = handle_ask(
